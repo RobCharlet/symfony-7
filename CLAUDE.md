@@ -12,6 +12,35 @@ This is a Symfony 7.3 application configured with:
 - PHPUnit for testing
 - Docker Compose for local development
 
+## Security Best Practices
+
+### CRITICAL: Never Commit Secrets or Credentials
+
+**NEVER push the following to version control:**
+- `.env`, `.env.dev`, `.env.test`, `.env.local` files containing secrets
+- `APP_SECRET` values
+- Database passwords
+- API keys, tokens, or authentication credentials
+- Private keys or certificates
+- Any sensitive configuration data
+
+**What IS safe to commit:**
+- `.env.example`, `.env.*.example` files (templates without secrets)
+- Default/placeholder values like `!ChangeMe!`
+- Public configuration without sensitive data
+
+**Best practices:**
+1. Always use `.env.local` for local overrides (automatically ignored by git)
+2. Use environment variables in production
+3. For production secrets, use Symfony's secrets management: `php bin/console secrets:set SECRET_NAME`
+4. Double-check `git status` before committing to ensure no `.env` files are staged
+5. Use `.gitignore` to exclude all `.env` files except `.env.example`
+
+**If secrets are accidentally committed:**
+1. **IMMEDIATELY** rotate/regenerate all exposed credentials
+2. Remove files from git history or recreate the repository
+3. Never assume a "fixed" commit erases the exposure - secrets remain in git history
+
 ## Development Commands
 
 ### Starting the Application
