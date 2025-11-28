@@ -7,10 +7,40 @@
     Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
     Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
     Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
+    <p>
+        <a href="{{ path('recipe.create') }}" class="btn btn btn-primary">
+            Créer une recette
+        </a>
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+           {% for recipe in recipes %}
+               <tr>
+                   <td>
+                       <a href="{{ path('recipe.show', {id: recipe.id, slug: recipe.slug}) }}">
+                           {{ recipe.title }}
+                       </a>
+                   </td>
+                   <td>
+                       <div class="d-flex gap-1">
+                           <a href="{{ path('recipe.edit', {id: recipe.id}) }}" class="btn btn-primary btn-sm">
+                               Editer
+                           </a>
+                           <form action="{{ path('recipe.delete', {id: recipe.id}) }}" method="post">
+                               <input type="hidden" name="_method" value="DELETE">
+                               <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                           </form>
+                       </div>
+                   </td>
+               </tr>
+           {% endfor %}
+        </tbody>
+    </table>
 
-    <ul>
-        <li><a href="{{ path('recipe.show', {id:32, slug: 'pate-bolognaise'}) }}">Pâtes bolognaises</a></li>
-    </ul>
-
-    {{ dump(app) }}
 {% endblock %}

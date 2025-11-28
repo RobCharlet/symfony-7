@@ -1,7 +1,17 @@
 {% extends 'base.html.twig' %}
 
-{% block title "Recettes : " ~ slug %}
+{% block title "Recettes : " ~ recipe.title %}
 
 {% block body %}
-    {{ slug ~ id | upper }}
+    <h1>{{ recipe.title }}</h1>
+
+    <p>
+        {{ recipe.content | nl2br }}
+
+        <a href="{{ path('recipe.edit', {
+            id: recipe.id
+        }) }}" class="button">
+            Edit
+        </a>
+    </p>
 {% endblock %}
