@@ -14,10 +14,8 @@ use Symfony\Component\Routing\Attribute\Route;
 final class RecipeController extends AbstractController
 {
     #[Route('/recettes', name: 'recipe.index')]
-    public function index(Request $request, RecipeRepository $recipeRepository): Response
+    public function index(RecipeRepository $recipeRepository): Response
     {
-        //dd($recipeRepository->findTotalDuration());
-
         $recipes = $recipeRepository->findAll();
 
         return $this->render('recipe/index.html.twig', [
@@ -26,7 +24,7 @@ final class RecipeController extends AbstractController
     }
 
     #[Route('/recettes/{slug}-{id}', name: 'recipe.show', requirements: ['slug' => '[a-z0-9-_]+', 'id' => '\d+'])]
-    public function show(Request $request, string $slug, int $id, RecipeRepository $recipeRepository): Response
+    public function show(string $slug, int $id, RecipeRepository $recipeRepository): Response
     {
         $recipe = $recipeRepository->find($id);
 
