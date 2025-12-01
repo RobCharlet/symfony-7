@@ -1,0 +1,42 @@
+{% extends 'admin/admin.html.twig' %}
+
+{% block title "Toutes les catégories" %}
+
+{% block body %}
+    <p>
+        <a href="{{ path('admin.category.create') }}" class="btn btn btn-primary">
+            Créer une catégorie
+        </a>
+    </p>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th style="width: 200px">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+           {% for category in categories %}
+               <tr>
+                   <td>
+                       <a href="{{ path('admin.category.edit', {id: category.id}) }}">
+                           {{ category.name }}
+                       </a>
+                   </td>
+                   <td>
+                       <div class="d-flex gap-1">
+                           <a href="{{ path('admin.category.edit', {id: category.id}) }}" class="btn btn-primary btn-sm">
+                               Editer
+                           </a>
+                           <form action="{{ path('admin.category.delete', {id: category.id}) }}" method="post">
+                               <input type="hidden" name="_method" value="DELETE">
+                               <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                           </form>
+                       </div>
+                   </td>
+               </tr>
+           {% endfor %}
+        </tbody>
+    </table>
+
+{% endblock %}

@@ -20,6 +20,12 @@ use Symfony\Component\Validator\Constraints\Sequentially;
 
 class RecipeType extends AbstractType
 {
+    public function __construct(
+        private readonly FormListenerFactory $formListenerFactory,
+    )
+    {
+    }
+
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
@@ -36,8 +42,8 @@ class RecipeType extends AbstractType
             ->add('save', SubmitType::class, [
                 'label' => 'Envoyer',
             ])
-            ->addEventListener(FormEvents::PRE_SUBMIT, $this->autoSlug(...))
-            ->addEventListener(FormEvents::POST_SUBMIT, $this->attachTimeStamp(...))
+            ->addEventListener(FormEvents::PRE_SUBMIT, $this->formListenerFactory->autoSlug('title'))
+            ->addEventListener(FormEvents::POST_SUBMIT, $this->formListenerFactory->attachTimeStamp())
         ;
     }
 
@@ -47,33 +53,5 @@ class RecipeType extends AbstractType
             'data_class' => Recipe::class,
             'validation_groups' => ['Default', 'Extra'],
         ]);
-    }
-
-    private function autoSlug(PreSubmitEvent $event): void
-    {
-        $data = $event->getData();
-
-        if (empty($data["slug"])) {
-            $slugger = new AsciiSlugger();
-            $data["slug"] = strtolower($slugger->slug($data["title"]));
-            $event->setData($data);
-        }
-    }
-
-    private function attachTimeStamp(PostSubmitEvent $event): void
-    {
-        //todo: create a trait
-
-        /** @var Recipe $data */
-        $data = $event->getData();
-        if (!($data instanceof Recipe)) {
-            return;
-        }
-
-        if (!$data->getId()) {
-            $data->setCreatedAt(new \DateTimeImmutable());
-        }
-
-        $data->setUpdatedAt(new \DateTimeImmutable());
     }
 }

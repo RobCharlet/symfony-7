@@ -1,14 +1,10 @@
-{% extends 'base.html.twig' %}
+{% extends 'admin/admin.html.twig' %}
 
 {% block title "Toutes les recettes" %}
 
 {% block body %}
-    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-    Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-    Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.
-    Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
     <p>
-        <a href="{{ path('recipe.create') }}" class="btn btn btn-primary">
+        <a href="{{ path('admin.recipe.create') }}" class="btn btn btn-primary">
             Créer une recette
         </a>
     </p>
@@ -16,23 +12,23 @@
         <thead>
             <tr>
                 <th>Titre</th>
-                <th>Action</th>
+                <th style="width: 200px">Action</th>
             </tr>
         </thead>
         <tbody>
            {% for recipe in recipes %}
                <tr>
                    <td>
-                       <a href="{{ path('recipe.show', {id: recipe.id, slug: recipe.slug}) }}">
+                       <a href="{{ path('admin.recipe.edit', {id: recipe.id}) }}">
                            {{ recipe.title }}
                        </a>
                    </td>
                    <td>
                        <div class="d-flex gap-1">
-                           <a href="{{ path('recipe.edit', {id: recipe.id}) }}" class="btn btn-primary btn-sm">
+                           <a href="{{ path('admin.recipe.edit', {id: recipe.id}) }}" class="btn btn-primary btn-sm">
                                Editer
                            </a>
-                           <form action="{{ path('recipe.delete', {id: recipe.id}) }}" method="post">
+                           <form action="{{ path('admin.recipe.delete', {id: recipe.id}) }}" method="post">
                                <input type="hidden" name="_method" value="DELETE">
                                <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
                            </form>
