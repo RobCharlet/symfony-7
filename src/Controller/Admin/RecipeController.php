@@ -2,8 +2,10 @@
 
 namespace App\Controller\Admin;
 
+use App\Entity\Category;
 use App\Entity\Recipe;
 use App\Form\RecipeType;
+use App\Repository\CategoryRepository;
 use App\Repository\RecipeRepository;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -16,9 +18,9 @@ use Symfony\Component\Routing\Requirement\Requirement;
 final class RecipeController extends AbstractController
 {
     #[Route('/', name: 'index')]
-    public function index(RecipeRepository $recipeRepository): Response
+    public function index(CategoryRepository $categoryRepository, RecipeRepository $recipeRepository, EntityManagerInterface $em): Response
     {
-        $recipes = $recipeRepository->findAll();
+        $recipes = $recipeRepository->findWithDurationLowerThan(50);
 
         return $this->render('admin/recipe/index.html.twig', [
             'recipes' => $recipes,
