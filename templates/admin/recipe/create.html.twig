@@ -6,6 +6,8 @@
     <h1>Nouvelles recettes</h1>
 
     <div>
-        {{ form(form) }}
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+        {{ form_end(form) }}
     </div>
 {% endblock %}

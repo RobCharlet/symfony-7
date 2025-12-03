@@ -5,7 +5,11 @@
 {% block body %}
     <h1>{{ recipe.title }}</h1>
 
+    <img src="{{ vich_uploader_asset(recipe, 'thumbnailFile') }}" alt="">
+
     <div>
-        {{ form(form) }}
+        {{ form_start(form) }}
+            {{ form_widget(form) }}
+        {{ form_end(form) }}
     </div>
 {% endblock %}
