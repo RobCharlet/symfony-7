@@ -20,10 +20,9 @@ final class CategoryController extends AbstractController
     #[Route('/', name: 'index')]
     public function index(CategoryRepository $categoryRepository): Response
     {
-        $categories = $categoryRepository->findAll();
 
         return $this->render('admin/category/index.html.twig', [
-            'categories' => $categories,
+            'categories' => $categoryRepository->findAllWithCount(),
         ]);
     }
     #[Route('/create', name: 'create')]
