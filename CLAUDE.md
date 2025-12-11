@@ -86,6 +86,18 @@ php bin/console make:crud
 
 # Create a form
 php bin/console make:form
+
+# Generate authentication (form login)
+php bin/console make:security:form-login
+
+# Generate custom authenticator
+php bin/console make:security:custom
+
+# Create user entity
+php bin/console make:user
+
+# Create registration form
+php bin/console make:registration-form
 ```
 
 ### Asset Management
@@ -192,6 +204,17 @@ This project uses **AssetMapper** instead of Webpack/Encore:
 - Password hashing uses auto algorithm
 - Default firewall: `main` (lazy loading)
 - User provider currently set to in-memory (needs customization for real users)
+
+#### Authentication Commands
+
+**IMPORTANT:** As of Symfony 5.1+, `make:auth` is deprecated. Use these modern commands instead:
+
+- **`make:security:form-login`**: Generate form-based login authentication (replaces `make:auth`)
+- **`make:security:custom`**: Create custom authenticators (API, JWT, OAuth, etc.)
+- **`make:user`**: Generate User entity for authentication
+- **`make:registration-form`**: Generate user registration controller and form
+
+These commands follow Symfony's modern authenticator-based security system.
 
 ### Messenger
 

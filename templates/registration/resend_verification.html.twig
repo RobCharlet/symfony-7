@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Resend Verification Email{% endblock %}
+
+
+{% block body %}
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+                        <h1 class="card-title h3 mb-4">Resend Verification Email</h1>
+
+                        {% for message in app.flashes('error') %}
+                            {% if error and not app.session.get('_unverified_email') %}
+                                <div class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                            {% endif %}
+                        {% endfor %}
+
+                        {% for message in app.flashes('info') %}
+                            <div class="alert alert-danger">{{ message }}</div>
+                        {% endfor %}
+
+                        <p class="text-muted mb-4">
+                            Enter your email address and we'll send you a new verification link.
+                        </p>
+
+                        <form method="post" action="{{ path('app_resend_verification_process') }}">
+                            <div class="mb-3">
+                                <label for="email" class="form-label"></label>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    class="form-control"
+                                    value="{{ email }}"
+                                    placeholder="your.email@example.com"
+                                    required
+                                    autofocus
+                                >
+                                <div class="form-text">
+                                    You can resend up to 3 verification emails per hour.
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">
+                                Send Verification Email
+                            </button>
+                        </form>
+                    </div>
+
+                    <hr class="my-4">
+
+                    <div class="text-center">
+                        <a href="{{ path('app_login') }}" class="text-decoration-none">
+                            ← Back to login
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
