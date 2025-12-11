@@ -19,13 +19,17 @@ use Vich\UploaderBundle\Templating\Helper\UploaderHelper;
 final class RecipeController extends AbstractController
 {
     #[Route('/', name: 'index')]
-    public function index(RecipeRepository $recipeRepository): Response
+    public function index(RecipeRepository $recipeRepository, Request $request): Response
     {
-
-        $recipes = $recipeRepository->findWithDurationLowerThan(50);
+        $page = $request->query->getInt('page', 1);
+        $limit = 2;
+        $recipes = $recipeRepository->paginateRecipes($page, $limit);
+        $maxPage = ceil($recipes->count() / $limit);
 
         return $this->render('admin/recipe/index.html.twig', [
             'recipes' => $recipes,
+            'maxPage' => $maxPage,
+            'page' => $page,
         ]);
     }
 

@@ -43,4 +43,13 @@
         </tbody>
     </table>
 
+    <div class="d-flex">
+        {% if page > 1 %}
+            <a class="btn btn-secondary" href="{{ path('admin.recipe.index', {page: page - 1}) }}">Page précédente</a>
+        {% endif %}
+        {% if page < maxPage %}
+            <a class="btn btn-secondary" href="{{ path('admin.recipe.index', {page: page + 1}) }}">Page suivante</a>
+        {% endif %}
+    </div>
+
 {% endblock %}
