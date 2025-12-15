@@ -4,5 +4,10 @@ controllers:
         namespace: App\Controller
     type: attribute
 
+# LexikJWTAuthenticationBundle
 api_login_check:
     path: /api/login_check
+
+# JWTRefreshTokenBundle
+api_refresh_token:
+    path: /api/token/refresh
