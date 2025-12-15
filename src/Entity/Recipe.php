@@ -64,6 +64,9 @@ class Recipe
     #[Assert\Image]
     private ?File $thumbnailFile = null;
 
+    #[ORM\ManyToOne(inversedBy: 'recipes')]
+    private ?User $createdBy = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -178,6 +181,18 @@ class Recipe
         if ($thumbnailFile) {
             $this->updatedAt = new \DateTimeImmutable();
         }
+
+        return $this;
+    }
+
+    public function getCreatedBy(): ?User
+    {
+        return $this->createdBy;
+    }
+
+    public function setCreatedBy(?User $createdBy): static
+    {
+        $this->createdBy = $createdBy;
 
         return $this;
     }
