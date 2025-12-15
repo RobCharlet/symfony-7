@@ -29,3 +29,7 @@
 ###> claude-code ###
 .claude/settings.local.json
 ###< claude-code ###
+
+###> lexik/jwt-authentication-bundle ###
+/config/jwt/*.pem
+###< lexik/jwt-authentication-bundle ###
