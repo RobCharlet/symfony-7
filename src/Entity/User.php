@@ -238,7 +238,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         if (!$this->recipes->contains($recipe)) {
             $this->recipes->add($recipe);
-            $recipe->setCreatedBy($this);
+            $recipe->setUser($this);
         }
 
         return $this;
@@ -248,8 +248,8 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     {
         if ($this->recipes->removeElement($recipe)) {
             // set the owning side to null (unless already changed)
-            if ($recipe->getCreatedBy() === $this) {
-                $recipe->setCreatedBy(null);
+            if ($recipe->getUser() === $this) {
+                $recipe->setUser(null);
             }
         }
 

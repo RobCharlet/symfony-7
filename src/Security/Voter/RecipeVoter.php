@@ -41,7 +41,7 @@ final class RecipeVoter extends Voter
             case self::EDIT:
                 // logic to determine if the user can EDIT
                 // return true or false
-                return $subject->getCreatedBy()->getId() === $user->getId();
+                return $subject->getUser()->getId() === $user->getId();
             case self::CREATE:
             case self::LIST:
             case self::VIEW:

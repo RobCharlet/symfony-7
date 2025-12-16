@@ -38,7 +38,7 @@ class RecipeFixtures extends Fixture implements DependentFixtureInterface
         foreach ($categoryTitles as $categoryTitle) {
             $category = new Category()
                 ->setName($categoryTitle)
-                ->setSlug($this->slugger->slug($categoryTitle))
+                ->setSlug(strtolower($this->slugger->slug($categoryTitle)))
                 ->setUpdatedAt(\DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-1 year', 'now')))
                 ->setCreatedAt(\DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-1 year', 'now')))
             ;
@@ -49,17 +49,17 @@ class RecipeFixtures extends Fixture implements DependentFixtureInterface
         }
 
         for ($i = 0; $i < 10; $i++) {
-            $title = $faker->foodName();
+            $title = $faker->unique()->foodName();
 
             $recipe = new Recipe()
-                ->setTitle($faker->foodName())
-                ->setSlug($this->slugger->slug($title, '-'))
+                ->setTitle($title)
+                ->setSlug(strtolower($this->slugger->slug($title, '-')))
                 ->setUpdatedAt(\DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-1 year', 'now')))
                 ->setCreatedAt(\DateTimeImmutable::createFromMutable($faker->dateTimeBetween('-1 year', 'now')))
                 ->setContent($faker->paragraphs(5, true))
                 ->setDuration($faker->numberBetween(2, 60))
                 ->setCategory($this->getReference($faker->randomElement($categoryTitles), Category::class))
-                ->setCreatedBy($this->getReference('USER' . $faker->numberBetween(0, 10), User::class))
+                ->setUser($this->getReference('USER' . $faker->numberBetween(0, 10), User::class))
             ;
             $manager->persist($recipe);
         }

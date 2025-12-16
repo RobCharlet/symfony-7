@@ -19,13 +19,11 @@ class UserFixtures extends Fixture
 
     public function load(ObjectManager $manager): void
     {
-        // $product = new Product();
-        // $manager->persist($product);
 
         $user = new User();
-        $user->setUsername('fixture')
+        $user->setUsername('admin')
             ->setEmail('fixture@fixture.com')
-            ->setPassword($this->userPasswordHasher->hashPassword($user, 'fixture'))
+            ->setPassword($this->userPasswordHasher->hashPassword($user, 'admin'))
             ->setRoles(['ROLE_ADMIN'])
             ->setIsVerified(true)
         ;

@@ -61,6 +61,7 @@ final class RecipeController extends AbstractController
     public function edit(Request $request, Recipe $recipe, EntityManagerInterface $entityManager, UploaderHelper $helper): Response
     {
         $helper->asset($recipe, 'thumbnailFile');
+
         $form = $this->createForm(RecipeType::class, $recipe);
         // Handle the entity update (setTitle, setContent etc...)
         $form->handleRequest($request);

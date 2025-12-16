@@ -65,7 +65,7 @@ class Recipe
     private ?File $thumbnailFile = null;
 
     #[ORM\ManyToOne(inversedBy: 'recipes')]
-    private ?User $createdBy = null;
+    private ?User $user = null;
 
     public function getId(): ?int
     {
@@ -185,14 +185,14 @@ class Recipe
         return $this;
     }
 
-    public function getCreatedBy(): ?User
+    public function getUser(): ?User
     {
-        return $this->createdBy;
+        return $this->user;
     }
 
-    public function setCreatedBy(?User $createdBy): static
+    public function setUser(?User $user): static
     {
-        $this->createdBy = $createdBy;
+        $this->user = $user;
 
         return $this;
     }
