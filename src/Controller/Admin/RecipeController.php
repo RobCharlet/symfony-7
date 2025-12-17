@@ -14,7 +14,6 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
-use Vich\UploaderBundle\Templating\Helper\UploaderHelper;
 
 #[Route('/admin/recettes', name: 'admin.recipe.')]
 final class RecipeController extends AbstractController
@@ -58,10 +57,8 @@ final class RecipeController extends AbstractController
 
     #[Route('/{id}', name: 'edit', requirements: ['id' => Requirement::DIGITS], methods: ['GET', 'POST']) ]
     #[IsGranted(RecipeVoter::EDIT, subject: 'recipe')]
-    public function edit(Request $request, Recipe $recipe, EntityManagerInterface $entityManager, UploaderHelper $helper): Response
+    public function edit(Request $request, Recipe $recipe, EntityManagerInterface $entityManager): Response
     {
-        $helper->asset($recipe, 'thumbnailFile');
-
         $form = $this->createForm(RecipeType::class, $recipe);
         // Handle the entity update (setTitle, setContent etc...)
         $form->handleRequest($request);
