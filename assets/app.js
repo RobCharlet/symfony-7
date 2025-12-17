@@ -5,6 +5,7 @@ import './stimulus_bootstrap.js';
  * This file will be included onto the page via the importmap() Twig function,
  * which should already be in your base.html.twig.
  */
+import * as Turbo from '@hotwired/turbo';
 import canvasConfetti from 'canvas-confetti';
 
 /*
@@ -15,4 +16,11 @@ document.body.addEventListener('click', () => {
 
 import './styles/app.css';
 
-console.log('This log comes from assets/app.js - welcome to AssetMapper! 🎉');
+// Debug Turbo Frame clicks
+document.addEventListener('turbo:click', (event) => {
+    console.log('Turbo click intercepted:', event.detail);
+});
+
+document.addEventListener('turbo:before-fetch-request', (event) => {
+    console.log('Turbo fetch request:', event.detail.url.href);
+});

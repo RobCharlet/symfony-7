@@ -29,6 +29,7 @@ class RegistrationFormType extends AbstractType
                     new NotBlank(message: 'Please enter a password'),
                     new Length(min: 4, max: 4096, minMessage: 'Your password should be at least {{ limit }} characters'),
                 ],
+                'toggle' => true,
             ])
             ->add('agreeTerms', CheckboxType::class, [
                 'mapped' => false,

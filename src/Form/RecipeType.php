@@ -42,10 +42,7 @@ class RecipeType extends AbstractType
             ->add('thumbnailFile', FileType::class, [
                 'required' => false,
             ])
-            ->add('category', EntityType::class, [
-                'class' => Category::class,
-                'choice_label' => 'name',
-            ])
+            ->add('category', CategoryAutocompleteField::class)
             ->add('content', TextareaType::class, [
                 'empty_data' => '',
             ])

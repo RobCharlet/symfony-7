@@ -14,6 +14,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Routing\Requirement\Requirement;
 use Symfony\Component\Security\Http\Attribute\IsGranted;
+use Symfony\UX\Turbo\Helper\TurboStream;
+use Symfony\UX\Turbo\TurboBundle;
 
 #[Route('/admin/recettes', name: 'admin.recipe.')]
 final class RecipeController extends AbstractController
@@ -76,11 +78,26 @@ final class RecipeController extends AbstractController
     }
 
     #[Route('/{id}', name: 'delete', requirements: ['id' => Requirement::DIGITS], methods: ['DELETE'])]
-    public function delete(Recipe $recipe, EntityManagerInterface $entityManager): Response
+    public function delete(Request $request, Recipe $recipe, EntityManagerInterface $entityManager): Response
     {
+        $id = $recipe->getId();
+        $message = 'La recette a bien été supprimée';
         $entityManager->remove($recipe);
         $entityManager->flush();
-        $this->addFlash('success','La recette a bien été supprimée.');
+
+        // Turbo Stream
+        // Does the request support Turbo Stream
+        if ($request->getPreferredFormat() === TurboBundle::STREAM_FORMAT) {
+            // Set Request format to Turbo Stream format
+            $request->setRequestFormat(TurboBundle::STREAM_FORMAT);
+
+            return $this->render('admin/recipe/delete.html.twig', [
+                'id' => $id,
+                'message' => $message,
+            ]);
+        }
+
+        $this->addFlash('success',$message);
 
         return $this->redirectToRoute('admin.recipe.index');
     }

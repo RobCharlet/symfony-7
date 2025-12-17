@@ -8,6 +8,9 @@
             Créer une recette
         </a>
     </p>
+
+    <div id="flash"></div>
+
     <table class="table">
         <thead>
             <tr>
@@ -19,12 +22,14 @@
         </thead>
         <tbody>
            {% for recipe in recipes %}
-               <tr>
+               <tr id="row_recipe_{{ recipe.id }}">
                    <td>{{ recipe.id }}</td>
                    <td>
-                       <a href="{{ path('admin.recipe.edit', {id: recipe.id}) }}">
-                           {{ recipe.title }}
-                       </a>
+                       <turbo-frame id="recipe_{{ recipe.id }}">
+                           <a href="{{ path('admin.recipe.edit', {id: recipe.id}) }}">
+                               {{ recipe.title }}
+                           </a>
+                       </turbo-frame>
                    </td>
                    <td>
                        {{ recipe.category.name | default('') }}
@@ -34,7 +39,7 @@
                            <a href="{{ path('admin.recipe.edit', {id: recipe.id}) }}" class="btn btn-primary btn-sm">
                                Editer
                            </a>
-                           <form action="{{ path('admin.recipe.delete', {id: recipe.id}) }}" method="post">
+                           <form action="{{ path('admin.recipe.delete', {id: recipe.id}) }}" method="post" data-turbo-stream>
                                <input type="hidden" name="_method" value="DELETE">
                                <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
                            </form>
