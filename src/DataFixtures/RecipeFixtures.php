@@ -3,6 +3,8 @@
 namespace App\DataFixtures;
 
 use App\Entity\Category;
+use App\Entity\Ingredient;
+use App\Entity\Quantity;
 use App\Entity\Recipe;
 use App\Entity\User;
 use Doctrine\Bundle\FixturesBundle\Fixture;
@@ -27,6 +29,44 @@ class RecipeFixtures extends Fixture implements DependentFixtureInterface
 
         $faker = Factory::create('fr_FR');
         $faker->addProvider(new Restaurant($faker));
+
+        $ingredients = array_map(fn(string $name) => new Ingredient()
+            ->setName($name)
+            ->setSlug(strtolower($this->slugger->slug($name)))
+            , [
+            "Farine",
+            "Sucre",
+            "Oeuf",
+            "Beurre",
+            "Lait",
+            "Levure chimique",
+            "Sel",
+            "Chocolat noir",
+            "Pépites de chocolat",
+            "Fruits secs (amandes noix)",
+            "Pépites de chocolat",
+            "Vanille",
+            "Cannelle",
+            "Fraise",
+            "Banane"
+        ]);
+
+        $units = [
+            'g',
+            'kg',
+            'ml',
+            'cl',
+            'dl',
+            'l',
+            'c. à soupe',
+            'c. à café',
+            'pincée',
+            'unité',
+        ];
+
+        foreach ($ingredients as $ingredient) {
+            $manager->persist($ingredient);
+        }
 
         $categoryTitles = [
             'entrée',
@@ -61,6 +101,16 @@ class RecipeFixtures extends Fixture implements DependentFixtureInterface
                 ->setCategory($this->getReference($faker->randomElement($categoryTitles), Category::class))
                 ->setUser($this->getReference('USER' . $faker->numberBetween(0, 10), User::class))
             ;
+
+            foreach($faker->randomElements($ingredients, $faker->numberBetween(1, 5)) as $ingredient) {
+                $recipe->addQuantity(
+                    new Quantity()
+                    ->setQuantity($faker->numberBetween(1, 250))
+                    ->setUnit($faker->randomElement($units))
+                    ->setIngredient($ingredient)
+                );
+            }
+
             $manager->persist($recipe);
         }
 
