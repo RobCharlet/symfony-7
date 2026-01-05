@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title recipe.title %}
+
+{% block body %}
+    <h1>{{ recipe.title }}</h1>
+    <div class="text-center mb-4">
+       <img src="{{ vich_uploader_asset(recipe, 'thumbnailFile') }}"
+            alt="{{ recipe.title }}"
+            class="rounded border border-2 shadow"
+            style="width: 200px; height: 200px; object-fit: cover;">
+    </div>
+    <div>
+        {{ recipe.content|nl2br }}
+    </div>
+{% endblock %}
