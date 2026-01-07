@@ -6,6 +6,7 @@ use App\Repository\CategoryRepository;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
+use Gedmo\Mapping\Annotation as Gedmo;
 use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -23,7 +24,8 @@ class Category
     #[ORM\Column(length: 255)]
     #[Assert\Length(min: 3)]
     #[Groups('recipes.show')]
-    private string $name = '';
+    #[Gedmo\Translatable]
+    private ?string $name = '';
 
     #[ORM\Column(length: 255)]
     #[Assert\Regex('/^[a-z0-9]+(?:-[a-z0-9]+)*$/', message: 'Invalid slug')]
@@ -53,7 +55,7 @@ class Category
 
     public function getName(): ?string
     {
-        return $this->name;
+        return $this->name ?? '';
     }
 
     public function setName(string $name): static

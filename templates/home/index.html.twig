@@ -3,5 +3,8 @@
 {% block title %}Hello HomeController!{% endblock %}
 
 {% block body %}
-    <p>Home</p>
+    <h1>{{ 'Welcome' | trans({name: 'John'}) }}</h1>
+    <p>
+        {{ "home_recipe_count" | trans({count: 100}) }}
+    </p>
 {% endblock %}

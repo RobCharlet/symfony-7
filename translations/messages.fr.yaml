@@ -1,0 +1,8 @@
+vich_uploader.form_label.delete_confirm: 'Supprimer?'
+vich_uploader.link.download: Télécharger
+Welcome: Bonjour name
+contact_form.name: __contact_form.name
+contact_form.email: __contact_form.email
+contact_form.message: __contact_form.message
+contact_form.service: __contact_form.service
+contact_form.submit: __contact_form.submit
