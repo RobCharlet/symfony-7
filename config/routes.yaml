@@ -1,7 +1,7 @@
 controllers:
-    prefix: "{_locale}"
-    requirements:
-        _locale: en|fr|de
+#    prefix: "{_locale}"
+#    requirements:
+#        _locale: en|fr|de
     resource:
         path: ../src/Controller/
         namespace: App\Controller
@@ -14,3 +14,4 @@ api_login_check:
 # JWTRefreshTokenBundle
 api_refresh_token:
     path: /api/token/refresh
+

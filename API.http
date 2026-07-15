@@ -1,0 +1,58 @@
+### GET request
+GET https://{{host}}/api/posts
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+
+### POST request
+POST http://{{host}}/api/posts
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "My third post",
+    "content": "My third content"
+}
+
+### PUT request
+PUT http://{{host}}/api/posts/{{id}}
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "My third post",
+    "content": "My third content"
+}
+
+### POST request example with JS script
+POST http://{{host}}/api/posts
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+    "title": "My test post",
+    "content": "My test content"
+}
+
+> {%
+    // On modifie une valeur dans le corps de la réponse reçue
+    response.body["content"] = "Updated by a JS script";
+
+    // On stocke l'ID pour l'URL du prochain appel
+    client.global.set("idResponse", response.body["id"]);
+
+    // On stocke l'objet complet modifié pour le corps du PUT
+    client.global.set("myResponse", JSON.stringify(response.body));
+%}
+
+### PUT request example with JS script
+PUT http://{{host}}/api/posts/{{idResponse}}
+Accept: application/json
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{{myResponse}}

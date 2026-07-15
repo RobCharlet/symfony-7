@@ -1,3 +1,4 @@
+# yaml-language-server: $schema=vendor/symfony/security-http/vendor/symfony/dependency-injection/Loader/schema/services.schema.json
 
 services:
 ###> doctrine/doctrine-bundle ###
